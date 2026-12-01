@@ -59,6 +59,7 @@ test('derives the slug from an MDX filename and preserves the post body', async 
       date: '2026-11-25',
       status: 'published',
       body: 'A paragraph.',
+      parked: false,
     },
   ]);
 });
@@ -71,6 +72,29 @@ test('skips entries whose filename starts with an underscore', async (context) =
 
   assert.deepEqual(
     (await getPosts({ directory, includeDrafts: true })).map(
+      ({ slug }) => slug,
+    ),
+    ['kept'],
+  );
+});
+
+test('lists parked posts only alongside drafts when asked', async (context) => {
+  const directory = await createEntries(context, {
+    '_parked.mdx': postSource('2026-11-26'),
+    'kept.mdx': postSource('2026-11-25'),
+  });
+
+  assert.deepEqual(
+    (
+      await getPosts({ directory, includeDrafts: true, includeParked: true })
+    ).map(({ slug, parked }) => [slug, parked]),
+    [
+      ['parked', true],
+      ['kept', false],
+    ],
+  );
+  assert.deepEqual(
+    (await getPosts({ directory, includeParked: true })).map(
       ({ slug }) => slug,
     ),
     ['kept'],

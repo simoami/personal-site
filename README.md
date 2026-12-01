@@ -14,6 +14,6 @@ The site is static and requires no custom environment variables on Vercel. The b
 
 ## Content
 
-Add posts under `content/posts/` as `.mdx` files using lowercase, hyphenated filenames. Frontmatter requires `title`, `description`, an ISO `date` and `status` of `draft` or `published`. Drafts appear as “Coming soon.” Published posts get a page and are included in the sitemap and RSS. Prefix a filename with `_` to hide a post entirely.
+Add posts under `content/posts/` as `.mdx` files using lowercase, hyphenated filenames. Frontmatter requires `title`, `description`, an ISO `date` and `status` of `draft` or `published`. Drafts appear as “Coming soon.” Published posts get a page and are included in the sitemap and RSS. Prefix a filename with `_` to park a post: production hides it, and `pnpm dev` lists it with a Draft badge.
 
 Add project cards under `content/projects/` as `.md` files. Frontmatter requires `name`, `tag`, `description`, an HTTP(S) `href`, numeric `order` and boolean `highlight`.

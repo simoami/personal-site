@@ -34,7 +34,12 @@ const projectSchema = z.strictObject({
   highlight: z.boolean(),
 });
 
-export type Post = z.infer<typeof postSchema> & { slug: string; body: string };
+export type Post = z.infer<typeof postSchema> & {
+  slug: string;
+  body: string;
+  /** Named `_*`: hidden everywhere except local listings, where it shows as a draft. */
+  parked: boolean;
+};
 
 export type Project = z.infer<typeof projectSchema>;
 
@@ -71,28 +76,42 @@ async function readEntry<T>(file: string, schema: z.ZodType<T>) {
   return { data: result.data, body: source.slice(match[0].length).trim() };
 }
 
-/** Lists regular content files ending in the given extension, such as `.mdx`, skipping ones named `_*`. */
-async function entryFiles(directory: string, extension: string) {
+/** Lists regular content files ending in the given extension, such as `.mdx`, skipping ones named `_*` unless asked. */
+async function entryFiles(
+  directory: string,
+  extension: string,
+  includeParked = false,
+) {
   const entries = await readdir(directory, { withFileTypes: true });
   return entries
     .filter(
       (entry) =>
         entry.isFile() &&
         entry.name.endsWith(extension) &&
-        !entry.name.startsWith('_'),
+        (includeParked || !entry.name.startsWith('_')),
     )
     .map((entry) => join(directory, entry.name));
 }
 
-/** Loads validated posts, sorted newest first, with optional draft filtering. */
+/**
+ * Loads validated posts, sorted newest first. Drafts appear only when requested,
+ * and parked `_*` posts only alongside drafts in local development.
+ */
 export async function getPosts({
   directory = join(CONTENT_DIRECTORY, 'posts'),
   includeDrafts = false,
+  includeParked = process.env.NODE_ENV === 'development',
 } = {}): Promise<Post[]> {
-  const files = await entryFiles(directory, '.mdx');
+  const files = await entryFiles(
+    directory,
+    '.mdx',
+    includeDrafts && includeParked,
+  );
   const posts = await Promise.all(
     files.map(async (file) => {
-      const slug = basename(file, '.mdx');
+      const name = basename(file, '.mdx');
+      const parked = name.startsWith('_');
+      const slug = parked ? name.slice(1) : name;
 
       if (!SLUG.test(slug)) {
         throw new Error(
@@ -101,7 +120,7 @@ export async function getPosts({
       }
 
       const { data, body } = await readEntry(file, postSchema);
-      return { ...data, slug, body };
+      return { ...data, slug, body, parked };
     }),
   );
 

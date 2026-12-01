@@ -6,7 +6,7 @@ const ROW =
 
 const META = 'font-mono text-[13px]/normal text-muted tabular-nums';
 
-/** Renders links for published posts and plain-text previews for drafts. */
+/** Renders links for published posts, previews for drafts and a Draft badge for parked posts. */
 export function PostList({ posts }: { posts: Post[] }) {
   if (!posts.length) {
     return (
@@ -28,7 +28,14 @@ export function PostList({ posts }: { posts: Post[] }) {
 const PostRow = ({ post }: { post: Post }) => {
   return (
     <li>
-      {post.status === 'published' ? (
+      {post.parked ? (
+        <div className={ROW}>
+          <span>{post.title}</span>
+          <span className='rounded-full border border-line px-2.5 py-0.5 font-mono text-xs/normal text-soft'>
+            Draft
+          </span>
+        </div>
+      ) : post.status === 'published' ? (
         <a
           className={`${ROW} hover:bg-surface-hover hover:text-fg focus-visible:-outline-offset-3`}
           href={`/blog/${post.slug}`}
