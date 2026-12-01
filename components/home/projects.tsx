@@ -26,35 +26,46 @@ const ProjectCard = ({ project }: { project: Project }) => {
   const url = new URL(project.href);
 
   return (
-    <li className='min-w-0'>
+    <li className='min-w-0 perspective-midrange'>
       <a
-        className='group flex h-full flex-col gap-2 px-5 py-4 wrap-anywhere bg-surface/80 hover:bg-surface-hover hover:text-fg focus-visible:-outline-offset-3 border border-line'
+        className='group block transition-[transform,scale,color] duration-250 origin-[50%_50%] hover:scale-102 hover:transform-[rotate3d(1,0,0,10deg)]'
         href={project.href}
       >
-        <div className='flex flex-wrap items-center gap-x-2.5 gap-y-1'>
-          <h3
-            className='text-xl/tight font-medium tracking-[-0.02em]'
-            translate='no'
+        <div className='flex h-full flex-col gap-2 px-5 py-4 wrap-anywhere focus-visible:-outline-offset-3 border border-line group-hover:border-fg/20 bg-radial-[at_bottom] bg-surface/80 dark:group-hover:from-fg/6 group-hover:to-transparent transition-[color,border-color,background-color,box-shadow] duration-300 group-hover:shadow-[0_10px_15px_rgb(from_var(--color-sunken)_r_g_b/100%)] motion-reduce:transition-none'>
+          <div className='flex flex-wrap items-center gap-x-2.5 gap-y-1'>
+            <h3
+              className='text-xl/tight font-medium tracking-[-0.02em]'
+              translate='no'
+            >
+              {project.name}
+            </h3>
+            {/* <span
+              className='ms-auto shrink-0 rounded-full border border-line px-2.5 py-0.5 font-mono text-xs/normal text-soft data-[highlight=true]:border-accent data-[highlight=true]:text-accent'
+              data-highlight={project.highlight}
+              >
+              {project.tag}
+              </span> */}
+          </div>
+          <p className='text-base/[1.55] text-muted group-hover:text-soft'>
+            {project.description}
+          </p>
+          <span
+            className='mt-auto font-mono text-[13px]/normal'
+            aria-hidden='true'
           >
-            {project.name}
-          </h3>
-          {/* <span
-            className='ms-auto shrink-0 rounded-full border border-line px-2.5 py-0.5 font-mono text-xs/normal text-soft data-[highlight=true]:border-accent data-[highlight=true]:text-accent'
-            data-highlight={project.highlight}
-          >
-            {project.tag}
-          </span> */}
+            {url.host}
+            {url.pathname} ↗
+          </span>
         </div>
-        <p className='text-base/[1.55] text-muted group-hover:text-soft'>
-          {project.description}
-        </p>
-        <span
-          className='mt-auto font-mono text-[13px]/normal'
-          aria-hidden='true'
-        >
-          {url.host}
-          {url.pathname} ↗
-        </span>
+        {/* 8 empty divs needed for the 3D effect */}
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
       </a>
     </li>
   );

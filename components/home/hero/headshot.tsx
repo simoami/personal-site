@@ -11,7 +11,7 @@ const PHOTO_SIZE = 208;
 export function Headshot({ className = '' }: { className?: string }) {
   return (
     <div
-      className={`flex shrink-0 justify-center overflow-hidden rounded-full [corner-shape:squircle] border border-line bg-surface mix-blend-luminosity hover:mix-blend-normal transition-all duration-1000 ${className}`}
+      className={`group flex shrink-0 justify-center overflow-hidden rounded-full [corner-shape:squircle] border border-line bg-surface mix-blend-luminosity saturate-0 hover:saturate-100 hover:mix-blend-normal transition-all duration-300 ${className}`}
     >
       <Image
         src={headshot}
@@ -22,7 +22,7 @@ export function Headshot({ className = '' }: { className?: string }) {
         placeholder='blur'
         // Always above the fold; eager beats a lazy fetch that waits for layout.
         loading='eager'
-        className='w-[137%] max-w-none sm:w-49 shrink-0 self-start'
+        className='w-[137%] max-w-none sm:w-49 shrink-0 self-start group-hover:scale-103 transition-transform duration-300 ease-out'
       />
     </div>
   );
