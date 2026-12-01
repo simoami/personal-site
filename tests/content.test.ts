@@ -63,6 +63,20 @@ test('derives the slug from an MDX filename and preserves the post body', async 
   ]);
 });
 
+test('skips entries whose filename starts with an underscore', async (context) => {
+  const directory = await createEntries(context, {
+    '_parked.mdx': postSource('2026-11-25'),
+    'kept.mdx': postSource('2026-11-25'),
+  });
+
+  assert.deepEqual(
+    (await getPosts({ directory, includeDrafts: true })).map(
+      ({ slug }) => slug,
+    ),
+    ['kept'],
+  );
+});
+
 test('sorts posts by instant and includes drafts only when requested', async (context) => {
   const directory = await createEntries(context, {
     'alpha.mdx': postSource('2024-02-29'),
