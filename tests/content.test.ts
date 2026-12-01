@@ -9,7 +9,7 @@ async function createEntries(
   context: TestContext,
   entries: Record<string, string>,
 ) {
-  const directory = await mkdtemp(join(tmpdir(), 'simo-site-content-'));
+  const directory = await mkdtemp(join(tmpdir(), 'personal-site-content-'));
   context.after(() => rm(directory, { recursive: true }));
   await Promise.all(
     Object.entries(entries).map(([name, source]) =>
@@ -61,6 +61,20 @@ test('derives the slug from an MDX filename and preserves the post body', async 
       body: 'A paragraph.',
     },
   ]);
+});
+
+test('skips entries whose filename starts with an underscore', async (context) => {
+  const directory = await createEntries(context, {
+    '_parked.mdx': postSource('2026-11-25'),
+    'kept.mdx': postSource('2026-11-25'),
+  });
+
+  assert.deepEqual(
+    (await getPosts({ directory, includeDrafts: true })).map(
+      ({ slug }) => slug,
+    ),
+    ['kept'],
+  );
 });
 
 test('sorts posts by instant and includes drafts only when requested', async (context) => {

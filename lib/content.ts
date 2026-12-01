@@ -71,11 +71,16 @@ async function readEntry<T>(file: string, schema: z.ZodType<T>) {
   return { data: result.data, body: source.slice(match[0].length).trim() };
 }
 
-/** Lists regular content files ending in the given extension, such as `.mdx`. */
+/** Lists regular content files ending in the given extension, such as `.mdx`, skipping ones named `_*`. */
 async function entryFiles(directory: string, extension: string) {
   const entries = await readdir(directory, { withFileTypes: true });
   return entries
-    .filter((entry) => entry.isFile() && entry.name.endsWith(extension))
+    .filter(
+      (entry) =>
+        entry.isFile() &&
+        entry.name.endsWith(extension) &&
+        !entry.name.startsWith('_'),
+    )
     .map((entry) => join(directory, entry.name));
 }
 
