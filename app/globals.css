@@ -1,7 +1,6 @@
 @import 'tailwindcss';
 
-/* `light:` targets the visitor's light override, e.g. `hidden light:block`. */
-@custom-variant light (&:where([data-theme='light'], [data-theme='light'] *));
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
 /* Dark is the default; `data-theme='light'` on <html> is the visitor's override. */
 :root {
